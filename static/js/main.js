@@ -21,3 +21,30 @@ list.addEventListener('click', (event) => {
   }
 
 });
+
+// options to convert to 
+let acceptableLenghtUnits = [
+  "millimeter", "centimeter", 
+  "meter", "kilometer", 
+  "inch", "foot", 
+  "yard", "mile"];
+
+let acceptableWeightUnits = [
+  "milligram", "gram", 
+  "kilogram", "ounce", "pound"
+];
+
+let acceptableTemperatureUnits = [
+  "celsius", "fahrenheit", "kelvin"
+]
+
+// get the value to convert 
+
+valueInputTag = document.getElementById("value").value
+console.log(valueInputTag)
+
+// get the unit to convert from
+// get the unit to convert to
+
+
+
