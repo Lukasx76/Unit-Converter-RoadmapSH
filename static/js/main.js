@@ -40,7 +40,21 @@ let acceptableTemperatureUnits = [
 
 // get the value to convert 
 
-valueInputTag = document.getElementById("value").value
+valueInputValue = document.getElementById("value")
+valueUnitFrom = document.getElementById("unitFrom")
+valueUnitTo = document.getElementById("unitTo")
+
+button = document.getElementById("button")
+
+button.addEventListener('click', () => {
+  const value =  valueInputValue.value;
+  const value2 = valueUnitFrom.value;
+  const value3 = valueUnitTo.value;
+
+  console.log(value);
+  console.log(value2);
+  console.log(value3);
+});
 console.log(valueInputTag)
 
 // get the unit to convert from
