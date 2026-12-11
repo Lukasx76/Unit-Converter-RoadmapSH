@@ -22,12 +22,7 @@ list.addEventListener('click', (event) => {
 
 });
 
-// options to convert to 
-let acceptableLenghtUnits = [
-  "millimeter", "centimeter", 
-  "meter", "kilometer", 
-  "inch", "foot", 
-  "yard", "mile"];
+
 
 let acceptableWeightUnits = [
   "milligram", "gram", 
@@ -54,11 +49,43 @@ button.addEventListener('click', () => {
   console.log(value);
   console.log(value2);
   console.log(value3);
+
+
 });
-console.log(valueInputTag)
 
-// get the unit to convert from
-// get the unit to convert to
+// creating functions to convert
 
+function convertLenghtUnits(value,unitFrom,unitTo) {
+
+  // options to convert to 
+  const acceptableLenghtUnits = [
+    "millimeter", "centimeter", 
+    "meter", "kilometer", 
+    "inch", "foot", 
+    "yard", "mile"];
+
+  try {
+    let formatedValue = parseFloat(value)
+
+    if (acceptableLenghtUnits.includes(unitFrom.toLowerCase().replace(/\s+/g, '')
+        || 
+       acceptableLenghtUnits.includes(unitTo.toLowerCase().replace(/\s+/g, '')))) {
+        
+        switch (unitTo) {
+          case value:
+            
+            break;
+        
+          default:
+            break;
+        }
+      }
+
+  } catch (error) {
+    return "The value couldn't be parsed, please, enter a valid number"
+  }
+
+  
+}
 
 
