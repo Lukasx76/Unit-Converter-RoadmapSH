@@ -45,12 +45,9 @@ button.addEventListener('click', () => {
   const value =  valueInputValue.value;
   const value2 = valueUnitFrom.value;
   const value3 = valueUnitTo.value;
-
-  console.log(value);
-  console.log(value2);
-  console.log(value3);
-
-
+  
+  convertLenghtUnits(value, value2, value3)
+  window.location.href = "solution.html"
 });
 
 // creating functions to convert
@@ -64,25 +61,67 @@ function convertLenghtUnits(value,unitFrom,unitTo) {
     "inch", "foot", 
     "yard", "mile"];
 
-  try {
-    let formatedValue = parseFloat(value)
-
-    if (acceptableLenghtUnits.includes(unitFrom.toLowerCase().replace(/\s+/g, '')
-        || 
-       acceptableLenghtUnits.includes(unitTo.toLowerCase().replace(/\s+/g, '')))) {
-        
-        switch (unitTo) {
-          case value:
-            
-            break;
-        
-          default:
-            break;
-        }
+  if (!acceptableLenghtUnits.includes(unitTo) || 
+      !acceptableLenghtUnits.includes(unitFrom) ) {
+        alert("Please, enter a valid unit to convert to or convert from")
+        return
       }
 
+  try {
+    let formatedValue = parseFloat(value);
+    let contentAnswer=document.createElement("h4");
+    let node;
+
+    switch (unitFrom) {
+      case "millimeter":
+        if (unitTo === "centimeter") {
+          node=unitFrom+" ml = " + formatedValue / 10  + "cm" 
+          contentAnswer.appendChild(node)
+        } 
+        else if (unitTo === "meter") {
+          node=unitFrom+" ml = " + formatedValue / 1000+ "m"
+          contentAnswer.appendChild(node)
+        } 
+        else if (unitTo === "kilometer") {
+          node=unitFrom+" ml = " + formatedValue / 1000000+ "km"
+          contentAnswer.appendChild(node)
+        } 
+        else if (unitTo === "inch") {
+          node=unitFrom+" ml = " + formatedValue / 25.4+ "in"
+          contentAnswer.appendChild(node)
+        } 
+        else if (unitTo === "foot") {
+          node=unitFrom+" ml = " + formatedValue / 304.8+ "ft"
+          contentAnswer.appendChild(node)
+        } 
+        else if (unitTo === "yard") {
+          node=unitFrom+" ml = " + formatedValue / 914.4+ "yd"
+          contentAnswer.appendChild(node)
+        } 
+        else if (unitTo === "mile") {
+          node=unitFrom+" ml = " + formatedValue / 1609344+ "mile"
+          contentAnswer.appendChild(node)
+        }
+        break;
+      case "centimeter":
+        break;
+      case "meter":
+        break;
+      case "kilometer":
+        break;
+      case "inch":
+        break;
+      case "foot":
+        break;
+      case "yard":
+        break;
+      case "mile":
+        break;
+    }
+
   } catch (error) {
-    return "The value couldn't be parsed, please, enter a valid number"
+      alert("The value couldn't be parsed, please, enter a valid number")
+      return
   }
 
   
